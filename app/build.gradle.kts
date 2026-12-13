@@ -86,6 +86,19 @@ secrets {
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+  constraints {
+    implementation("androidx.compose.animation:animation:1.10.2")
+    implementation("androidx.compose.animation:animation-core:1.10.2")
+    implementation("androidx.compose.foundation:foundation:1.10.2")
+    implementation("androidx.compose.foundation:foundation-layout:1.10.2")
+    implementation("androidx.compose.runtime:runtime:1.10.2")
+    implementation("androidx.compose.runtime:runtime-saveable:1.10.2")
+    implementation("androidx.compose.ui:ui:1.10.2")
+    implementation("androidx.compose.ui:ui-graphics:1.10.2")
+    implementation("androidx.compose.ui:ui-text:1.10.2")
+    implementation("androidx.compose.ui:ui-tooling-preview:1.10.2")
+    implementation("androidx.compose.ui:ui-unit:1.10.2")
+  }
   implementation(platform(libs.androidx.compose.bom))
   // implementation(platform(libs.firebase.bom))
   // implementation(libs.accompanist.permissions)

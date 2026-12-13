@@ -87,6 +87,7 @@ val LocalHazeState = compositionLocalOf<HazeState?> { null }
 val LocalGlassConfig = compositionLocalOf { GlassConfig() }
 
 fun areSystemAnimationsEnabled(): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return true
     return runCatching { ValueAnimator.areAnimatorsEnabled() }.getOrDefault(true)
 }
 
