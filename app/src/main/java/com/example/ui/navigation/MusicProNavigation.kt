@@ -1,5 +1,6 @@
 package com.example.ui.navigation
 
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -268,6 +269,10 @@ fun MusicProRoot(
     val enterAnim: EnterTransition = if (reduceAnimations) EnterTransition.None else fadeIn(tween(240)) + scaleIn(initialScale = 0.97f, animationSpec = tween(240))
     val exitAnim: ExitTransition = if (reduceAnimations) ExitTransition.None else fadeOut(tween(180)) + scaleOut(targetScale = 0.98f, animationSpec = tween(180))
 
+    val useLiveBackdrop = showMainChrome &&
+        !glassConfig.reduceTransparency &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isTabletOrWide = maxWidth >= 680.dp
         val bottomOverlayPadding = when {
@@ -282,7 +287,7 @@ fun MusicProRoot(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .layerBackdrop(backdrop)
+                    .then(if (useLiveBackdrop) Modifier.layerBackdrop(backdrop) else Modifier)
                     .background(MaterialTheme.colorScheme.background)
             ) {
                 NavHost(
@@ -520,7 +525,16 @@ fun MusicProRoot(
                         }
                     }
 
-                    composable<LyricsRoute> {
+                    composable<LyricsRoute>(
+                        enterTransition = {
+                            if (reduceAnimations) EnterTransition.None
+                            else slideInVertically(tween(260)) { it / 6 } + fadeIn(tween(220))
+                        },
+                        exitTransition = {
+                            if (reduceAnimations) ExitTransition.None
+                            else slideOutVertically(tween(200)) { it / 6 } + fadeOut(tween(180))
+                        }
+                    ) {
                         MusicProArtworkAccentScope(artworkUri = playbackState.currentTrack?.artworkUri) {
                             LyricsScreen(
                                 playbackState = playbackState,
@@ -648,7 +662,7 @@ fun MusicProRoot(
         }
 
         // Glass overlays drawn OUTSIDE the layerBackdrop Box!
-        CompositionLocalProvider(LocalBackdrop provides backdrop) {
+        CompositionLocalProvider(LocalBackdrop provides if (useLiveBackdrop) backdrop else null) {
             if (isTabletOrWide && showMainChrome) {
                 GlassNavigationRail(
                     selectedTab = selectedTab,

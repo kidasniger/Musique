@@ -165,13 +165,13 @@ fun rememberArtworkPaletteColors(artworkUri: String?): Pair<Color, Color> {
     val context = LocalContext.current
     val defaultPrimary = MaterialTheme.colorScheme.primary
     val defaultBg = MaterialTheme.colorScheme.surfaceVariant
-    var colors by remember(artworkUri, defaultPrimary, defaultBg) {
-        mutableStateOf(defaultPrimary to defaultBg)
+    var extractedColors by remember(artworkUri) {
+        mutableStateOf<Pair<Color, Color>?>(null)
     }
 
     LaunchedEffect(artworkUri) {
         if (artworkUri.isNullOrBlank()) {
-            colors = defaultPrimary to defaultBg
+            extractedColors = null
             return@LaunchedEffect
         }
         val extracted = withContext(Dispatchers.IO) {
@@ -192,10 +192,10 @@ fun rememberArtworkPaletteColors(artworkUri: String?): Pair<Color, Color> {
             }.getOrNull()
         }
         if (extracted != null) {
-            colors = extracted
+            extractedColors = extracted
         }
     }
-    return colors
+    return extractedColors ?: (defaultPrimary to defaultBg)
 }
 
 @Composable

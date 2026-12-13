@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import android.app.Activity
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -104,6 +105,7 @@ import com.example.playback.PlaybackUiState
 import com.example.ui.components.GlassCircleIconButton
 import com.example.ui.components.groqErrorText
 import com.example.ui.components.rememberArtworkPaletteColors
+import com.example.ui.glass.LocalGlassConfig
 import com.example.ui.glass.glass
 import com.example.ui.theme.LocalIsDarkTheme
 import com.example.ui.viewmodel.EmbedUiState
@@ -191,6 +193,7 @@ fun LyricsScreen(
         }
     }
 
+    val glassConfig = LocalGlassConfig.current
     val hasTranslation = translatedLines.isNotEmpty() && translatedLines.size == lines.size
 
     Box(
@@ -200,12 +203,17 @@ fun LyricsScreen(
     ) {
         val isDark = LocalIsDarkTheme.current
         if (!track?.artworkUri.isNullOrBlank()) {
-            val bgReq = remember(track?.artworkUri) {
+            val bgReq = remember(track.artworkUri) {
                 ImageRequest.Builder(context)
-                    .data(track?.artworkUri)
-                    .size(192, 192)
+                    .data(track.artworkUri)
+                    .size(96, 96)
                     .crossfade(false)
                     .build()
+            }
+            val blurMod = if (!glassConfig.liteMode && !glassConfig.reduceTransparency && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                Modifier.blur(20.dp)
+            } else {
+                Modifier
             }
             AsyncImage(
                 model = bgReq,
@@ -213,7 +221,7 @@ fun LyricsScreen(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
-                    .blur(44.dp)
+                    .then(blurMod)
                     .graphicsLayer { alpha = if (isDark) 0.36f else 0.24f }
             )
         }
@@ -303,7 +311,11 @@ fun LyricsScreen(
                         ) {
                             Icon(Icons.Rounded.GraphicEq, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text(stringResource(R.string.lyrics_whisper_generate), maxLines = 1)
+                            Text(
+                                stringResource(R.string.lyrics_whisper_generate),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
 
                         if (lines.isNotEmpty()) {
@@ -319,7 +331,11 @@ fun LyricsScreen(
                                     Icon(Icons.Rounded.Translate, contentDescription = null, modifier = Modifier.size(16.dp))
                                 }
                                 Spacer(Modifier.width(4.dp))
-                                Text(stringResource(R.string.lyrics_translate), maxLines = 1)
+                                Text(
+                                    stringResource(R.string.lyrics_translate),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
 
@@ -333,7 +349,11 @@ fun LyricsScreen(
                         ) {
                             Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text(stringResource(R.string.lyrics_search_online), maxLines = 1)
+                            Text(
+                                stringResource(R.string.lyrics_search_online),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
 
                         OutlinedButton(
@@ -343,7 +363,11 @@ fun LyricsScreen(
                         ) {
                             Icon(Icons.Rounded.AutoFixHigh, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text(stringResource(R.string.track_identify_action), maxLines = 1)
+                            Text(
+                                stringResource(R.string.track_identify_action),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
 
                         if (lines.isNotEmpty()) {
@@ -355,7 +379,11 @@ fun LyricsScreen(
                             ) {
                                 Icon(Icons.Rounded.DownloadDone, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(4.dp))
-                                Text(stringResource(R.string.lyrics_embed_audio), maxLines = 1)
+                                Text(
+                                    stringResource(R.string.lyrics_embed_audio),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
 
@@ -366,7 +394,11 @@ fun LyricsScreen(
                         ) {
                             Icon(Icons.Rounded.FileOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text(stringResource(R.string.lyrics_import_lrc), maxLines = 1)
+                            Text(
+                                stringResource(R.string.lyrics_import_lrc),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
 
                         GlassCircleIconButton(
@@ -579,14 +611,17 @@ fun LyricsScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Spacer(Modifier.height(16.dp))
-                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
                                     Button(
                                         onClick = { onGenerateWhisper(track) },
                                         shape = CircleShape
                                     ) {
                                         Icon(Icons.Rounded.GraphicEq, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(Modifier.width(6.dp))
-                                        Text(stringResource(R.string.lyrics_whisper_generate))
+                                        Text(stringResource(R.string.lyrics_whisper_generate), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
                                     OutlinedButton(
                                         onClick = {
@@ -595,16 +630,13 @@ fun LyricsScreen(
                                         },
                                         shape = CircleShape
                                     ) {
-                                        Text(stringResource(R.string.lyrics_search_online))
+                                        Text(stringResource(R.string.lyrics_search_online), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
-                                }
-                                Spacer(Modifier.height(10.dp))
-                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     OutlinedButton(
                                         onClick = { onIdentifyTrack(track) },
                                         shape = CircleShape
                                     ) {
-                                        Text(stringResource(R.string.track_identify_action))
+                                        Text(stringResource(R.string.track_identify_action), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
                                     OutlinedButton(
                                         onClick = { onRetryLoad(track) },
@@ -612,7 +644,7 @@ fun LyricsScreen(
                                     ) {
                                         Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(Modifier.width(4.dp))
-                                        Text(stringResource(R.string.action_retry))
+                                        Text(stringResource(R.string.action_retry), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
                                 }
                             }
@@ -630,11 +662,17 @@ fun LyricsScreen(
                     }
                 }
 
-                // Bottom player bar (lightweight surface to avoid nested LayerBackdrop collisions)
+                // Bottom player bar (lightweight non-interactive container to avoid nested LayerBackdrop & gesture conflicts)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .glass(shape = RoundedCornerShape(26.dp), film = MaterialTheme.colorScheme.surface, live = false, enableLens = false)
+                        .glass(
+                            shape = RoundedCornerShape(26.dp),
+                            film = MaterialTheme.colorScheme.surface,
+                            interactive = false,
+                            live = false,
+                            enableLens = false
+                        )
                         .padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -915,7 +953,7 @@ private fun LyricsListContent(
         }
     }
 
-    LaunchedEffect(activeIdx) {
+    LaunchedEffect(activeIdx, lines) {
         if (activeIdx in lines.indices) {
             listState.animateScrollToItem(index = (activeIdx - 2).coerceAtLeast(0))
         }

@@ -60,7 +60,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -96,13 +95,10 @@ import com.example.ui.components.AnimatedEqualizerBars
 import com.example.ui.components.ArtworkImage
 import com.example.ui.components.GlassCircleIconButton
 import com.example.ui.components.rememberArtworkPaletteColors
-import com.example.ui.glass.LocalBackdrop
 import com.example.ui.glass.LocalGlassConfig
 import com.example.ui.glass.glass
 import com.example.ui.theme.LocalIsDarkTheme
 import com.example.util.TimeFormatter
-import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
@@ -131,25 +127,29 @@ fun PlayerScreen(
     val context = LocalContext.current
     val track = playbackState.currentTrack
     val (dominantColor, mutedColor) = rememberArtworkPaletteColors(track?.artworkUri)
-    val backdrop = rememberLayerBackdrop()
+    val glassConfig = LocalGlassConfig.current
     var showSleepTimerDialog by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // Backdrop source layer: heavily blurred downsampled artwork + Palette gradient
+        // Background layer: downsampled artwork + Palette gradient
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .layerBackdrop(backdrop)
                 .background(MaterialTheme.colorScheme.background)
         ) {
             val isDark = LocalIsDarkTheme.current
             if (!track?.artworkUri.isNullOrBlank()) {
-                val bgReq = remember(track?.artworkUri) {
+                val bgReq = remember(track.artworkUri) {
                     ImageRequest.Builder(context)
-                        .data(track?.artworkUri)
-                        .size(192, 192)
+                        .data(track.artworkUri)
+                        .size(96, 96)
                         .crossfade(false)
                         .build()
+                }
+                val blurMod = if (!glassConfig.liteMode && !glassConfig.reduceTransparency && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    Modifier.blur(24.dp)
+                } else {
+                    Modifier
                 }
                 AsyncImage(
                     model = bgReq,
@@ -157,7 +157,7 @@ fun PlayerScreen(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxSize()
-                        .blur(64.dp)
+                        .then(blurMod)
                         .graphicsLayer { alpha = if (isDark) 0.45f else 0.28f }
                 )
             }
@@ -176,8 +176,7 @@ fun PlayerScreen(
         }
 
         // Foreground Glass UI
-        CompositionLocalProvider(LocalBackdrop provides backdrop) {
-            BoxWithConstraints(
+        BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()
                     .statusBarsPadding()
@@ -328,7 +327,6 @@ fun PlayerScreen(
                             )
                         }
                     }
-                }
             }
         }
     }
@@ -851,7 +849,7 @@ private fun PlayerSecondaryGlassBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .glass(shape = CircleShape, film = film, live = true, enableLens = false)
+            .glass(shape = CircleShape, film = film, live = false, enableLens = false)
             .padding(horizontal = 10.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
