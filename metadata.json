@@ -1,0 +1,6 @@
+{
+  "name": "MusicPro",
+  "description": "Lecteur musical local haut de gamme avec verre liquide, paroles synchronisées et assistant IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,287 @@
+<resources>
+    <string name="app_name">MusicPro</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_library">Bibliothèque</string>
+    <string name="nav_search">Recherche</string>
+    <string name="nav_queue">File d\'attente</string>
+    <string name="nav_equalizer">Égaliseur</string>
+    <string name="nav_stats">Statistiques</string>
+    <string name="nav_settings">Réglages</string>
+
+    <!-- Greetings & Home -->
+    <string name="greeting_morning">Bonjour</string>
+    <string name="greeting_afternoon">Bon après-midi</string>
+    <string name="greeting_evening">Bonsoir</string>
+    <string name="home_section_mixes">Mixes et Radio</string>
+    <string name="home_section_recent">Écoutés récemment</string>
+    <string name="home_section_favorites">Favoris</string>
+    <string name="home_section_most_played">Les plus écoutés</string>
+    <string name="home_section_suggestions">Suggestions pour vous</string>
+    <string name="mix_discovery">Mix Découverte</string>
+    <string name="mix_favorites">Radio Favoris</string>
+    <string name="mix_deep_listen">Écoute prolongée</string>
+    <string name="mix_artist_focus">Focus : %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">Votre musique locale, sublimée</string>
+    <string name="onboarding_desc_1">Profitez de votre bibliothèque hors connexion dans une interface en verre liquide, sobre et fluide.</string>
+    <string name="onboarding_title_2">Accès à votre bibliothèque audio</string>
+    <string name="onboarding_desc_2">Autorisez la lecture des fichiers audio de votre téléphone pour indexer morceaux, albums et pochettes.</string>
+    <string name="onboarding_title_3">Choisissez votre ambiance</string>
+    <string name="onboarding_desc_3">Clair épuré, sombre profond ou adaptation automatique au système.</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_start">Commencer</string>
+    <string name="onboarding_skip">Passer</string>
+    <string name="permission_granted_label">Autorisation accordée</string>
+    <string name="action_grant_audio_permission">Autoriser l\'accès audio</string>
+    <string name="permission_needed_title">Autorisation audio requise</string>
+    <string name="permission_needed_desc">Accordez l\'accès aux fichiers audio pour afficher votre bibliothèque locale.</string>
+
+    <!-- Library & Playlists -->
+    <string name="library_tab_tracks">Morceaux</string>
+    <string name="library_tab_albums">Albums</string>
+    <string name="library_tab_artists">Artistes</string>
+    <string name="library_tab_playlists">Playlists</string>
+    <string name="library_empty_title">Aucun morceau trouvé</string>
+    <string name="library_empty_desc">Ajoutez des fichiers audio sur votre appareil puis lancez une nouvelle analyse.</string>
+    <string name="library_scanning">Analyse en cours…</string>
+    <string name="library_sort_filter">Tri et filtres</string>
+    <string name="sort_title">Titre</string>
+    <string name="sort_artist">Artiste</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_recent">Récents</string>
+    <string name="sort_duration">Durée</string>
+    <string name="sort_asc">Croissant</string>
+    <string name="sort_desc">Décroissant</string>
+    <string name="filter_min_duration">Durée minimale</string>
+    <string name="filter_all">Tout</string>
+    <string name="tracks_count">%1$d morceaux</string>
+    <string name="artist_summary_counts">%1$d albums • %2$d morceaux</string>
+    <string name="playlist_create_new">Nouvelle playlist</string>
+    <string name="playlist_name_hint">Nom de la playlist</string>
+    <string name="playlist_empty_hint">Créez une playlist pour organiser vos morceaux.</string>
+    <string name="playlist_add_tracks">Ajouter des morceaux</string>
+
+    <!-- Search -->
+    <string name="search_hint">Rechercher un titre, artiste, album…</string>
+    <string name="search_recent">Recherches récentes</string>
+    <string name="search_no_results">Aucun résultat correspondant.</string>
+
+    <!-- Player & Queue & Equalizer -->
+    <string name="player_no_track">Aucun morceau sélectionné</string>
+    <string name="player_audio_output">Sortie audio</string>
+    <string name="player_sleep_timer">Minuterie de sommeil</string>
+    <string name="sleep_timer_off">Désactivée</string>
+    <string name="sleep_timer_minutes">%1$d minutes</string>
+    <string name="player_default_layout">Présentation du lecteur</string>
+    <string name="layout_artwork">Pochette</string>
+    <string name="layout_vinyl">Vinyle</string>
+    <string name="layout_minimal">Minimal</string>
+    <string name="queue_empty">La file d\'attente est vide.</string>
+    <string name="eq_presets">Préréglages</string>
+
+    <!-- Lyrics, Whisper, Translation, Tagging & Identification -->
+    <string name="lyrics_karaoke">Karaoké</string>
+    <string name="lyrics_import_lrc">Importer .lrc</string>
+    <string name="lyrics_search_online">Chercher en ligne</string>
+    <string name="lyrics_whisper_generate">Générer avec Whisper</string>
+    <string name="lyrics_translate">Traduire</string>
+    <string name="lyrics_embed_audio">Intégrer au fichier</string>
+    <string name="lyrics_edit">Éditer</string>
+    <string name="lyrics_edit_hint">Collez des paroles ou du texte LRC [mm:ss.xx]</string>
+    <string name="lyrics_loading">Chargement des paroles…</string>
+    <string name="lyrics_auto_searching">Recherche automatique des paroles…</string>
+    <string name="lyrics_saved">Paroles enregistrées en base locale.</string>
+    <string name="lyrics_imported">Fichier .lrc importé et synchronisé.</string>
+    <string name="lyrics_error">Impossible de récupérer ou lire les paroles.</string>
+    <string name="lyrics_empty_title">Aucune parole disponible</string>
+    <string name="lyrics_not_found_title">Paroles introuvables</string>
+    <string name="lyrics_empty_desc">Cherchez en ligne, identifiez le morceau ou générez les paroles avec Whisper.</string>
+    <string name="lyrics_no_online_results">Aucune parole trouvée en ligne pour ce titre.</string>
+    <string name="lyrics_mode_original">Original</string>
+    <string name="lyrics_mode_translation">Traduction</string>
+    <string name="lyrics_mode_bilingual">Bilingue</string>
+    <string name="lyrics_embed_writing">Écriture dans le fichier audio…</string>
+    <string name="lyrics_embed_success">Paroles intégrées dans le fichier audio.</string>
+    <string name="lyrics_export_lrc_success">Fichier .lrc enregistré à côté du morceau.</string>
+    <string name="lyrics_embed_confirm_title">Intégrer les paroles au fichier</string>
+    <string name="lyrics_embed_confirm_message">Les paroles seront écrites directement dans les métadonnées de votre fichier audio (la pochette existante est conservée).</string>
+    <string name="lyrics_embed_unsupported_title">Format non modifiable directement</string>
+    <string name="lyrics_embed_unsupported_message">L\'écriture directe des tags pour le format %1$s n\'est pas prise en charge. Voulez-vous exporter un fichier .lrc voisin ?</string>
+    <string name="lyrics_export_lrc_action">Exporter .lrc</string>
+    <string name="lyrics_source_embedded">Intégrées</string>
+    <string name="lyrics_source_sidecar">Fichier .lrc</string>
+    <string name="lyrics_source_lrclib">LRCLIB</string>
+    <string name="lyrics_source_whisper">Whisper</string>
+    <string name="lyrics_source_whisper_aligned">Whisper aligné</string>
+    <string name="lyrics_source_manual">Manuel</string>
+    <string name="track_identify_action">Identifier le morceau</string>
+    <string name="track_identify_title">Correspondances en ligne</string>
+    <string name="track_identify_searching">Identification du morceau…</string>
+    <string name="track_identify_no_match">Aucune correspondance fiable trouvée.</string>
+    <string name="track_identify_also_fix_tags">Mettre aussi à jour les tags du fichier audio</string>
+    <string name="whisper_stage_preparing">Préparation de l\'audio…</string>
+    <string name="whisper_stage_uploading">Envoi vers Groq Whisper…</string>
+    <string name="whisper_stage_transcribing">Transcription automatique…</string>
+    <string name="whisper_stage_aligning">Alignement avec les paroles existantes…</string>
+    <string name="whisper_stage_done">Paroles synchronisées prêtes.</string>
+    <string name="whisper_zarma_warning">Whisper ne prend pas en charge le zarma directement ; détection automatique utilisée.</string>
+    <string name="whisper_disclaimer">Transcription automatique, peut contenir des erreurs.</string>
+
+    <!-- Stats -->
+    <string name="stats_total_plays">Écoutes</string>
+    <string name="stats_listening_time">Temps total</string>
+    <string name="stats_last_7_days">Activité des 7 derniers jours</string>
+    <string name="stats_top_artists">Artistes les plus écoutés</string>
+    <string name="stats_plays_suffix">%1$d écoutes</string>
+
+    <!-- Groq Errors & Configuration -->
+    <string name="groq_missing_key_message">Aucune clé Groq enregistrée. Ajoutez votre clé API dans Réglages › IA (Groq).</string>
+    <string name="groq_offline_message">Vous êtes actuellement hors connexion. Vérifiez votre réseau puis réessayez.</string>
+    <string name="groq_offline_short">Hors connexion. Connexion requise pour cette action.</string>
+    <string name="groq_error_invalid_key">Clé API Groq invalide ou expirée. Vérifiez-la dans Réglages › IA (Groq).</string>
+    <string name="groq_error_rate_limit_retry">Limite Groq atteinte. Réessayez dans %1$d s.</string>
+    <string name="groq_error_rate_limit">Limite de requêtes Groq atteinte. Réessayez dans un instant.</string>
+    <string name="groq_error_payload_too_large">Le fichier audio dépasse la limite acceptée par Groq.</string>
+    <string name="groq_error_server">Serveur Groq momentanément indisponible. Réessayez plus tard.</string>
+    <string name="groq_error_timeout">Délai d\'attente dépassé lors de la connexion à Groq.</string>
+    <string name="groq_generic_error">Une erreur est survenue avec Groq. Réessayez plus tard.</string>
+    <string name="action_configure_groq_key">Configurer la clé Groq</string>
+
+    <!-- Offline Banner -->
+    <string name="offline_banner_message">Mode hors connexion actif. Lecture locale disponible.</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Apparence</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_auto">Auto</string>
+    <string name="settings_glass">Verre liquide (Glass)</string>
+    <string name="glass_style_liquid">Liquide</string>
+    <string name="glass_style_frosted">Givré</string>
+    <string name="glass_blur_intensity">Intensité du flou : %1$d dp</string>
+    <string name="glass_veil_opacity">Opacité du voile : %1$d%%</string>
+    <string name="glass_blur_label">Intensité du flou</string>
+    <string name="glass_veil_label">Opacité du voile</string>
+    <string name="glass_refraction">Réfraction de lentille</string>
+    <string name="glass_lite_mode">Mode Lite (performances)</string>
+    <string name="settings_player">Lecteur</string>
+    <string name="settings_language">Langue de l\'interface</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_ha">Hausa</string>
+    <string name="lang_dje">Zarma</string>
+    <string name="lang_auto">Auto</string>
+    <string name="settings_accessibility">Accessibilité</string>
+    <string name="accessibility_high_contrast">Texte plus lisible</string>
+    <string name="accessibility_reduce_transparency">Réduire la transparence</string>
+    <string name="settings_lyrics">Paroles</string>
+    <string name="settings_lyrics_language">Langue des paroles</string>
+    <string name="settings_translation_language">Langue de traduction</string>
+    <string name="settings_choose_lyrics_folder">Choisir le dossier des paroles</string>
+    <string name="settings_fill_missing_lyrics">Compléter les paroles manquantes</string>
+    <string name="batch_lyrics_progress">%1$d sur %2$d · %3$d trouvées</string>
+    <string name="batch_lyrics_completed">Terminé : %1$d paroles trouvées sur %2$d morceaux.</string>
+    <string name="settings_groq_ai">IA</string>
+    <string name="groq_api_key_label">Clé API Groq</string>
+    <string name="groq_key_saved">Clé API enregistrée.</string>
+    <string name="groq_get_key_link">Créer une clé</string>
+    <string name="groq_load_models">Charger les modèles</string>
+    <string name="groq_test_connection">Tester la connexion</string>
+    <string name="groq_connection_ok">Connexion réussie</string>
+    <string name="groq_text_model_label">Modèle texte</string>
+    <string name="groq_whisper_model_label">Modèle audio</string>
+    <string name="groq_model_fast">Rapide</string>
+    <string name="groq_model_accurate">Précis</string>
+    <string name="settings_library">Bibliothèque</string>
+    <string name="action_cleanup_unavailable">Nettoyer les inaccessibles</string>
+    <string name="cleanup_result">%1$d morceau(x) inaccessible(s) retiré(s).</string>
+    <string name="settings_updates">Mises à jour</string>
+    <string name="action_check_updates">Vérifier les mises à jour</string>
+    <string name="update_checking">Vérification…</string>
+    <string name="update_up_to_date">Vous êtes à jour</string>
+    <string name="update_available">Une mise à jour est disponible</string>
+    <string name="update_action_update">Mettre à jour</string>
+    <string name="update_downloading">Téléchargement…</string>
+    <string name="update_ready_to_install">Prête à installer</string>
+    <string name="update_action_install">Installer</string>
+    <string name="update_offline">Hors connexion</string>
+    <string name="update_error">Impossible de vérifier pour le moment</string>
+    <string name="update_incompatible">Mise à jour incompatible</string>
+    <string name="update_install_failed">Impossible de lancer l\'installation</string>
+    <string name="update_unknown_sources_prompt">Autorisez l\'installation depuis cette application dans les réglages Android pour continuer.</string>
+    <string name="update_action_authorize">Autoriser</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_about_advanced">Avancé</string>
+    <string name="about_version_line">Version %1$s</string>
+    <string name="action_copy_diagnostic">Copier le diagnostic</string>
+    <string name="diagnostic_copied">Diagnostic anonyme copié.</string>
+    <string name="settings_appearance_and_glass">Apparence et Glass</string>
+    <string name="settings_theme_label">Thème</string>
+    <string name="settings_glass_section_label">Effet Glass</string>
+    <string name="settings_accent_color">Couleur d\'accent</string>
+    <string name="accent_ocean">Océan</string>
+    <string name="accent_amethyst">Améthyste</string>
+    <string name="accent_mint">Menthe</string>
+    <string name="accent_rose">Rose</string>
+    <string name="accent_graphite">Graphite</string>
+    <string name="accent_artwork">Pochette</string>
+    <string name="accent_material_you">Système</string>
+    <string name="settings_value_available">Disponible</string>
+    <string name="settings_value_configured">Configurée</string>
+    <string name="settings_value_not_configured">Non configurée</string>
+    <string name="settings_value_ready">Prête</string>
+
+    <!-- Actions & Content Descriptions -->
+    <string name="action_play">Lecture</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_shuffle">Aléatoire</string>
+    <string name="action_shuffle_all">Tout mélanger</string>
+    <string name="action_rescan">Réanalyser</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_create">Créer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_paste">Coller</string>
+    <string name="action_rename">Renommer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_remove">Retirer</string>
+    <string name="action_clear">Effacer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_play_next">Lire ensuite</string>
+    <string name="action_add_to_queue">Ajouter à la file</string>
+    <string name="action_add_to_playlist">Ajouter à une playlist</string>
+    <string name="action_view_album">Voir l\'album</string>
+    <string name="action_view_artist">Voir l\'artiste</string>
+    <string name="action_lyrics">Paroles</string>
+    <string name="action_generate_whisper_lyrics">Générer paroles (Whisper)</string>
+    <string name="action_share_card">Partager la carte</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_clear">Effacer</string>
+    <string name="cd_toggle_favorite">Basculer favori</string>
+    <string name="cd_track_options">Options du morceau</string>
+    <string name="cd_next_track">Morceau suivant</string>
+    <string name="cd_prev_track">Morceau précédent</string>
+    <string name="cd_rewind_10s">Reculer de 10 secondes</string>
+    <string name="cd_forward_10s">Avancer de 10 secondes</string>
+    <string name="cd_repeat">Mode de répétition</string>
+    <string name="cd_move_up">Monter</string>
+    <string name="cd_move_down">Descendre</string>
+    <string name="cd_drag_reorder">Maintenir pour réorganiser</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_description">Contrôle rapide de la lecture MusicPro</string>
+    <string name="widget_idle_title">MusicPro</string>
+    <string name="widget_idle_subtitle">Appuyez pour écouter</string>
+    <string name="widget_prev">Préc.</string>
+    <string name="widget_next">Suiv.</string>
+    <string name="shortcut_search_short">Rechercher</string>
+    <string name="shortcut_search_long">Rechercher dans la bibliothèque</string>
+    <string name="shortcut_shuffle_short">Aléatoire</string>
+    <string name="shortcut_shuffle_long">Lecture aléatoire</string>
+    <string name="shortcut_favorites_short">Favoris</string>
+    <string name="shortcut_favorites_long">Écouter mes favoris</string>
+</resources>
